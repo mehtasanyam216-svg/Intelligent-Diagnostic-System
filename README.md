@@ -10,11 +10,6 @@ A backend-first clinical risk assistant. A **FastAPI** service serves two machin
 
 > **Disclaimer:** this is a learning project. Its predictions are not medical advice and must not be used for real clinical decisions.
 
-## Screenshots
-
-| Sign in | Patient results | API docs |
-|---|---|---|
-| ![Sign in](docs/images/login.png) | ![Results](docs/images/results.png) | ![Swagger](docs/images/swagger.png) |
 
 ## Features
 
