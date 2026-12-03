@@ -14,7 +14,7 @@ from tensorflow.keras.applications import MobileNetV2
 from tensorflow.keras.layers import Dense, Dropout, GlobalAveragePooling2D
 from tensorflow.keras.models import Model
 
-from database import Base, engine, get_db
+from database import get_db
 from models import Patient, Prediction, User
 from security import (
     create_access_token,
@@ -26,7 +26,7 @@ from security import (
 
 app = FastAPI(title="Intelligent Diagnostic API")
 
-Base.metadata.create_all(bind=engine)
+
 
 # ---------------------------------------------------------------
 # Load both models ONCE when the server starts

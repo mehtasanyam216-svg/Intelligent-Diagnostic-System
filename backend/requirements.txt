@@ -12,3 +12,4 @@ tensorflow==2.21.0
 pyjwt
 bcrypt
 psycopg2-binary
+alembic

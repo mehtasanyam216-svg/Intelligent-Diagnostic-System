@@ -2,7 +2,7 @@ import os
 
 # Must be set BEFORE importing the app, so tests use a throwaway database
 os.environ["DATABASE_URL"] = "sqlite:///./test.db"
-os.environ["SECRET_KEY"] = "test-secret-key"
+os.environ["SECRET_KEY"] = "test-secret-key-for-pytest-only-0123456789"
 
 import pytest
 from fastapi.testclient import TestClient
