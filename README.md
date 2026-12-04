@@ -41,7 +41,7 @@ The models are loaded once when the server starts, not on every request.
 | Area | Tools |
 |---|---|
 | Backend | Python, FastAPI, Pydantic, SQLAlchemy |
-| Database | PostgreSQL (SQLite for local development without Docker) |
+| Database | PostgreSQL (SQLite for local development without Docker), Alembic migrations |
 | Auth | JWT (PyJWT), bcrypt, role-based access control |
 | ML | TensorFlow / Keras, scikit-learn |
 | Frontend | Streamlit, fpdf2 |
@@ -118,6 +118,7 @@ Tests run against a throwaway SQLite database, so they never touch real data.
 │   ├── main.py              endpoints and model loading
 │   ├── database.py          engine and sessions
 │   ├── models.py            users, patients, predictions tables
+│   ├── alembic/             database migrations (run automatically at container start)
 │   ├── security.py          hashing, JWT, role checks
 │   ├── models/              trained model files
 │   ├── tests/               pytest suite
@@ -165,7 +166,6 @@ These versions have no login and save nothing. The `backend/` and `frontend/` fo
 ## Limitations
 
 - Not deployed anywhere. The models need TensorFlow, which does not fit on free hosting tiers, so the project is meant to be run locally with Docker.
-- Tables are created at startup with SQLAlchemy. There is no migration tool yet.
 - Tokens expire after 60 minutes, and there is no refresh flow.
 - Predictions are for learning and demonstration only.
 
